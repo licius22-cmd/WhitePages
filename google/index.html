@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2a44">
+<meta name="description" content="A free, practical guide to building income skills with digital marketing on Google: search ads, SEO, YouTube, and local business marketing. No hype, no guarantees.">
+<title>Learn Digital Marketing on Google — A Free Practical Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a44;--navy2:#173a5c;--sky:#e9f2fb;--paper:#fff;--bg:#f7f9fc;--accent:#f2a93b;--green:#2f9e6e;--text:#1d2b3a;--muted:#647487;--line:#e3e9f1;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.head{height:72px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px Fraunces,Georgia,serif;letter-spacing:-.3px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 17px Inter}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:600;color:#3d4f63}.nav a:hover{color:var(--navy)}
+.menu{display:none;margin-left:auto;background:none;border:0;font-size:24px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#ffd79b;background:#ffffff14;border:1px solid #ffffff24;padding:6px 12px;border-radius:999px}
+.hero h1{font:700 clamp(36px,4.6vw,56px)/1.12 Fraunces,Georgia,serif;letter-spacing:-1px;margin:18px 0}
+.hero p{color:#d3e0ee;font-size:18px;max-width:520px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 22px;border-radius:11px;font-weight:700;font-size:15px}
+.btn-main{background:var(--accent);color:#1b2533}.btn-main:hover{background:#f6bb5f}
+.btn-ghost{border:1px solid #ffffff55;color:#fff}.btn-ghost:hover{background:#ffffff12}
+.hero-img{border-radius:20px;overflow:hidden;box-shadow:0 25px 60px #0006;aspect-ratio:4/3;background:#25476a}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.note{font-size:13px;color:#a9bdd2;margin-top:18px}
+section{padding:72px 0}
+.over{color:#c47d14;font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+h2{font:700 clamp(28px,3.2vw,38px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.5px;margin:8px 0 12px}
+.lead{color:var(--muted);max-width:680px;margin:0 0 36px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:0 6px 18px #0f2a4408}
+.card .ico{width:48px;height:48px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:20px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:14px;color:#41546a}.card li{margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#eaf6f0;color:#227752;margin-top:14px}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:26px 22px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--muted);font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:#fff}
+.box h3{margin:0 0 12px;font-size:19px}
+.box ul{margin:0;padding-left:0;list-style:none}.box li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}.box li:last-child{border:0}
+.yes li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.no li::before{content:"✕";position:absolute;left:0;color:#c8553d;font-weight:800}
+.check{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 28px}
+.check label{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check label:last-of-type{border:0}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex-shrink:0}
+.progress{display:flex;align-items:center;gap:14px;margin:18px 0 0;font-size:14px;font-weight:600;color:#41546a}
+.bar{flex:1;height:10px;background:#e6ecf3;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:22px;color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.disclaimer{background:#fff7ea;border:1px solid #f4dcae;border-radius:var(--r);padding:24px 28px;font-size:14px;color:#5b4a2c}
+.disclaimer strong{color:#3d3018}
+.footer{background:var(--navy);color:#c9d6e4;padding:48px 0 28px;font-size:14px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+.footer a{display:block;margin-bottom:8px}.footer a:hover{color:#fff}
+.legal{border-top:1px solid #ffffff22;margin-top:32px;padding-top:20px;font-size:12px;color:#9fb2c7}
+dialog{border:0;border-radius:18px;padding:0;width:min(680px,calc(100% - 24px));max-height:85vh;box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#0b1d30b0}
+.dlg{padding:28px 30px}.dlg h3{margin:0 0 10px;font:700 26px Fraunces,Georgia,serif}.dlg p,.dlg li{color:#41546a;font-size:14px}
+.close{float:right;border:0;background:var(--sky);border-radius:50%;width:36px;height:36px;font-size:22px}
+@media(max-width:900px){.hero-grid,.split{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 20px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu{display:block}.cards,.steps,.foot{grid-template-columns:1fr}.hero{padding:48px 0 56px}section{padding:52px 0}.card,.box{padding:22px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container head">
+<a class="brand" href="./"><span class="brand-mark">S</span>SearchSkills Guide</a>
+<nav class="nav" id="nav"><a href="#paths">Income paths</a><a href="#roadmap">Roadmap</a><a href="#checklist">Checklist</a><a href="#faq">FAQ</a></nav>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<section class="hero"><div class="container hero-grid">
+<div>
+<span class="eyebrow">Free educational guide</span>
+<h1>How people build real income skills with digital marketing on Google</h1>
+<p>A straightforward overview of the skills, free tools and realistic steps involved in earning with search ads, SEO, YouTube and local business marketing. No shortcuts, no promises: just a clear map to start learning.</p>
+<div class="btns"><a class="btn btn-main" href="#paths">See the 4 main paths →</a><a class="btn btn-ghost" href="#roadmap">View the 30-day roadmap</a></div>
+<p class="note">Independent educational content. Not affiliated with or endorsed by Google LLC.</p>
+</div>
+<div class="hero-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=80" alt="Laptop showing website analytics charts on a desk" fetchpriority="high"></div>
+</div></section>
+
+<section id="paths"><div class="container">
+<span class="over">Where the opportunities are</span>
+<h2>Four common ways to earn with Google's marketing ecosystem</h2>
+<p class="lead">Each path rewards a different skill set. Most people start with one, learn it well, and add another later. Results depend on your effort, time, niche and the market. None of these is passive or instant.</p>
+<div class="cards">
+<article class="card"><div class="ico">🔎</div><h3>Search advertising for businesses</h3><p>Many small businesses want customers from search but don't have time to manage ad campaigns. People who learn keyword research, ad copy and conversion tracking can offer this as a freelance service.</p><ul><li>Learn with the free Google Skillshop courses and certifications</li><li>Practice on a small budget or a friend's business</li><li>Charge a monthly management fee once you can show results</li></ul><span class="tag">Service-based · skill-heavy</span></article>
+<article class="card"><div class="ico">✍️</div><h3>Content websites &amp; SEO</h3><p>Helpful articles that rank in search can earn through display ads (such as AdSense) or affiliate links. It is slow to build, often 6 to 12 months before meaningful traffic, but it compounds over time.</p><ul><li>Choose a topic you can write about honestly and in depth</li><li>Learn on-page SEO and use Search Console to track performance</li><li>Publish consistently and keep content updated</li></ul><span class="tag">Long-term · content-heavy</span></article>
+<article class="card"><div class="ico">▶️</div><h3>YouTube channels</h3><p>Creators can earn through the YouTube Partner Program once they meet its eligibility requirements, as well as through sponsorships and their own products. Consistency and audience trust matter more than equipment.</p><ul><li>Pick a clear niche and a repeatable video format</li><li>Study titles, thumbnails and audience retention in YouTube Studio</li><li>Review the current monetization requirements before you plan around them</li></ul><span class="tag">Creative · audience-building</span></article>
+<article class="card"><div class="ico">📍</div><h3>Local business visibility</h3><p>Local shops, clinics and contractors often have incomplete Google Business Profiles and outdated websites. Setting these up, responding to reviews and basic local SEO is a practical entry-level service.</p><ul><li>Learn how Business Profiles, categories and photos affect visibility</li><li>Offer a fixed-price setup plus optional monthly upkeep</li><li>Always work with the owner's permission and their own accounts</li></ul><span class="tag">Beginner-friendly · local</span></article>
+</div>
+</div></section>
+
+<section class="alt" id="roadmap"><div class="container">
+<span class="over">A realistic first month</span>
+<h2>Your 30-day learning roadmap</h2>
+<p class="lead">This plan focuses on building skills and proof of work, the two things that actually lead to paid opportunities.</p>
+<div class="steps">
+<div class="step"><h3>Week 1 · Foundations</h3><p>Learn how search works, what marketers measure (clicks, conversions, cost per result) and set up free accounts: Analytics, Search Console, Skillshop.</p></div>
+<div class="step"><h3>Week 2 · Pick one path</h3><p>Choose one of the four paths above. Complete one free course or certification in that area and take notes in your own words.</p></div>
+<div class="step"><h3>Week 3 · Practice project</h3><p>Build something real: a small site, three videos, a sample ad plan or a profile audit for a local business. Document what you did.</p></div>
+<div class="step"><h3>Week 4 · Show your work</h3><p>Turn the project into a simple case study. Share it, ask for feedback and offer a low-risk first service to a real person or business.</p></div>
+</div>
+</div></section>
+
+<section><div class="container">
+<span class="over">Set the right expectations</span>
+<h2>What this is, and what it isn't</h2>
+<p class="lead">Honest expectations save time and money. Here is what we believe about learning digital marketing.</p>
+<div class="split">
+<div class="box yes"><h3>What helps you succeed</h3><ul><li>Learning one skill deeply before adding another</li><li>Using free, official learning resources first</li><li>Practicing on small, real projects</li><li>Tracking results and improving week by week</li><li>Being transparent with clients about what you can deliver</li></ul></div>
+<div class="box no"><h3>Red flags to avoid</h3><ul><li>Anyone promising guaranteed or "passive" income</li><li>Courses that pressure you with countdown timers</li><li>Tactics that break platform rules (fake reviews, click schemes)</li><li>Spending large budgets before you understand the basics</li><li>Buying accounts, followers or traffic</li></ul></div>
+</div>
+</div></section>
+
+<section class="alt" id="checklist"><div class="container">
+<span class="over">Interactive</span>
+<h2>Beginner's starter checklist</h2>
+<p class="lead">Tick each item as you go. Your progress is saved in this browser only.</p>
+<div class="check" id="check">
+<label><input type="checkbox" data-k="1">Create a free Skillshop account and browse the available certifications</label>
+<label><input type="checkbox" data-k="2">Choose one income path and write down why it fits your skills</label>
+<label><input type="checkbox" data-k="3">Finish one introductory course in that area</label>
+<label><input type="checkbox" data-k="4">Set up Google Analytics and Search Console on a practice site</label>
+<label><input type="checkbox" data-k="5">Complete a small practice project and document the results</label>
+<label><input type="checkbox" data-k="6">Write a one-page case study of what you learned</label>
+<label><input type="checkbox" data-k="7">Offer your first small service or publish your first piece of content</label>
+</div>
+<div class="progress"><span id="pct">0% complete</span><div class="bar"><span id="bar"></span></div></div>
+</div></section>
+
+<section id="faq"><div class="container faq">
+<span class="over">Questions</span>
+<h2>Frequently asked questions</h2>
+<details><summary>How much money can I make with digital marketing on Google?</summary><p>There is no fixed or typical number. Income depends on your skills, the time you invest, your niche, your clients and market conditions. Many people earn nothing in their first months. Treat this as a skill you build over time, not a quick income source.</p></details>
+<details><summary>Do I need to pay for courses to get started?</summary><p>No. Google offers free learning through Skillshop and extensive help centers for Ads, Analytics, Search Console and YouTube. Start with free official resources before considering any paid program.</p></details>
+<details><summary>Do I need a budget for ads?</summary><p>Not to start learning. You can study ad platforms, build sample campaign plans and use the free tools. If you run real campaigns later, begin with a small, fixed budget you can afford to lose while you learn.</p></details>
+<details><summary>Is this page selling anything?</summary><p>No. This is a free educational guide. There is nothing to buy on this page and we do not collect your personal information.</p></details>
+<details><summary>Are you connected to Google?</summary><p>No. SearchSkills Guide is an independent educational resource. Google, YouTube, Google Ads and AdSense are trademarks of Google LLC and are mentioned only to describe the tools discussed.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="container">
+<div class="disclaimer"><strong>Earnings disclaimer:</strong> This page is for educational purposes only. We make no guarantee of income or results. Any earnings from digital marketing depend entirely on individual effort, skills, experience and market conditions, and many people earn little or nothing. Nothing on this page is financial, legal or business advice.</div>
+</div></section>
+</main>
+
+<footer class="footer"><div class="container">
+<div class="foot">
+<div><div class="brand" style="color:#fff"><span class="brand-mark" style="background:#ffffff1f">S</span>SearchSkills Guide</div><p>Free, honest guides to learning digital marketing skills.</p></div>
+<div><h4>Guide</h4><a href="#paths">Income paths</a><a href="#roadmap">30-day roadmap</a><a href="#checklist">Checklist</a><a href="#faq">FAQ</a></div>
+<div><h4>Legal</h4><a href="#" data-open="privacy">Privacy Policy</a><a href="#" data-open="terms">Terms of Use</a><a href="#" data-open="disclaimer">Disclaimer</a></div>
+</div>
+<div class="legal">© <span id="y"></span> SearchSkills Guide. Independent educational content. Not affiliated with, sponsored or endorsed by Google LLC or Meta Platforms, Inc. Google, YouTube, Google Ads and AdSense are trademarks of Google LLC.</div>
+</div></footer>
+
+<dialog id="dlg"><div class="dlg"><button class="close" aria-label="Close" data-close>×</button><div id="dlgBody"></div></div></dialog>
+
+<script>
+"use strict";
+const docs={
+privacy:'<h3>Privacy Policy</h3><p>This website does not ask for, collect or store personal information such as your name, email or phone number. There are no sign-up forms.</p><p>The checklist on this page saves your progress only in your own browser (local storage) and is never sent to us. You can clear it at any time by clearing your browser data.</p><p>Our hosting provider and third-party services (such as web fonts and images) may log standard technical data like IP address and browser type to deliver the page. Advertising platforms used to promote this page may use cookies according to their own policies; you can manage ad preferences in your account settings with those platforms.</p>',
+terms:'<h3>Terms of Use</h3><p>All content on this website is provided for general educational purposes only and "as is", without warranties of any kind.</p><p>You are responsible for how you use the information, including complying with the rules and policies of any platform you use. Third-party names and trademarks belong to their respective owners and are used for descriptive purposes only.</p>',
+disclaimer:'<h3>Disclaimer</h3><p>We do not promise or guarantee any income, earnings or results. Examples of income paths are descriptions of common business models, not predictions of what you will earn.</p><p>This website is not affiliated with Google LLC or Meta Platforms, Inc. Nothing here is financial, legal or professional advice.</p>'};
+const dlg=document.getElementById("dlg");
+document.querySelectorAll("[data-open]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.getElementById("dlgBody").innerHTML=docs[a.dataset.open];dlg.showModal()}));
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]"))dlg.close()});
+const menu=document.getElementById("menu"),nav=document.getElementById("nav");
+menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(o))});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+const KEY="searchskills-checklist",boxes=[...document.querySelectorAll("#check input")];
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{saved={}}
+function update(){const done=boxes.filter(b=>b.checked).length,p=Math.round(done/boxes.length*100);document.getElementById("pct").textContent=p+"% complete";document.getElementById("bar").style.width=p+"%"}
+boxes.forEach(b=>{b.checked=!!saved[b.dataset.k];b.addEventListener("change",()=>{saved[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}update()})});
+update();document.getElementById("y").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
