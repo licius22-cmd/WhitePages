@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Restwise is an independent educational resource about sleep quality, circadian rhythm, and sustainable daily energy. Evidence-based habits, no products sold.">
+<meta name="robots" content="index, follow">
+<title>Restwise — Educational Resource on Sleep &amp; Daily Energy</title>
+<style>
+  :root {
+    --ink: #1c2430;
+    --ink-soft: #4a5568;
+    --paper: #fbf8f3;
+    --paper-alt: #f2ede3;
+    --accent: #3d6b5a;
+    --accent-soft: #e6ede9;
+    --line: #d9d2c4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { text-decoration: none; }
+
+  /* Header */
+  header {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .nav {
+    max-width: 1100px; margin: 0 auto;
+    padding: 18px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .logo {
+    font-family: Georgia, serif;
+    font-size: 22px; font-weight: bold; letter-spacing: 0.5px;
+    color: var(--ink); text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .nav-links a {
+    color: var(--ink-soft); text-decoration: none; font-size: 15px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    max-width: 900px; margin: 0 auto;
+    padding: 80px 24px 60px; text-align: center;
+  }
+  .hero .kicker {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    text-transform: uppercase; letter-spacing: 2px;
+    font-size: 12px; color: var(--accent); margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 46px; line-height: 1.15; margin-bottom: 24px;
+    font-weight: normal;
+  }
+  .hero .lead {
+    font-size: 20px; color: var(--ink-soft); max-width: 640px; margin: 0 auto;
+  }
+
+  /* Sections */
+  section { padding: 60px 24px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .wrap-narrow { max-width: 720px; margin: 0 auto; }
+
+  h2 {
+    font-size: 32px; font-weight: normal;
+    margin-bottom: 20px; line-height: 1.2;
+  }
+  h3 {
+    font-size: 22px; font-weight: normal;
+    margin: 32px 0 12px; color: var(--ink);
+  }
+  p { margin-bottom: 18px; }
+
+  .alt-bg { background: var(--paper-alt); }
+
+  /* About block */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    align-items: start;
+  }
+  .about-grid .card {
+    background: var(--paper); padding: 28px; border: 1px solid var(--line);
+  }
+  .about-grid .card h3 { margin-top: 0; }
+
+  /* Pillars */
+  .pillars {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 32px;
+  }
+  .pillar {
+    background: var(--paper); padding: 28px; border-left: 3px solid var(--accent);
+  }
+  .pillar .num {
+    font-family: Georgia, serif; font-size: 28px; color: var(--accent);
+    display: block; margin-bottom: 8px;
+  }
+  .pillar h4 {
+    font-size: 18px; margin-bottom: 10px; font-weight: normal;
+  }
+  .pillar p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+
+  /* Articles */
+  .article-list { list-style: none; }
+  .article-list li {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 0;
+  }
+  .article-list li:last-child { border-bottom: none; }
+  .article-list h4 {
+    font-size: 20px; font-weight: normal; margin-bottom: 6px;
+  }
+  .article-list h4 a { color: var(--ink); text-decoration: none; }
+  .article-list h4 a:hover { color: var(--accent); }
+  .article-list .meta {
+    font-family: -apple-system, sans-serif; font-size: 13px;
+    color: var(--ink-soft); text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .article-list p { color: var(--ink-soft); margin: 0; font-size: 15px; }
+
+  /* Callout */
+  .callout {
+    background: var(--accent-soft); padding: 32px; border-radius: 4px;
+    margin: 32px 0; border-left: 4px solid var(--accent);
+  }
+  .callout h3 { margin-top: 0; color: var(--accent); }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Checklist */
+  .checklist { list-style: none; margin: 20px 0; }
+  .checklist li {
+    padding: 10px 0 10px 32px; position: relative;
+    border-bottom: 1px dashed var(--line);
+  }
+  .checklist li:before {
+    content: "✓"; position: absolute; left: 0; top: 10px;
+    color: var(--accent); font-weight: bold; font-size: 18px;
+  }
+
+  /* FAQ */
+  details {
+    border-bottom: 1px solid var(--line); padding: 18px 0;
+  }
+  details summary {
+    cursor: pointer; font-size: 18px; font-weight: normal;
+    list-style: none; padding-right: 30px; position: relative;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary:after {
+    content: "+"; position: absolute; right: 0; top: -2px;
+    font-size: 24px; color: var(--accent);
+  }
+  details[open] summary:after { content: "−"; }
+  details p { margin-top: 14px; color: var(--ink-soft); }
+
+  /* Footer */
+  footer {
+    background: var(--ink); color: #cbd5e0;
+    padding: 50px 24px 30px; margin-top: 60px;
+  }
+  .footer-wrap {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px;
+  }
+  footer h5 {
+    color: #fff; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 16px; font-family: -apple-system, sans-serif; font-weight: 600;
+  }
+  footer p, footer a {
+    font-family: -apple-system, sans-serif; font-size: 14px;
+    color: #cbd5e0; text-decoration: none; line-height: 1.8;
+  }
+  footer a:hover { color: #fff; text-decoration: underline; }
+  footer ul { list-style: none; }
+  .footer-bottom {
+    max-width: 1100px; margin: 40px auto 0; padding-top: 24px;
+    border-top: 1px solid #2d3748;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-family: -apple-system, sans-serif; font-size: 13px; color: #8a94a6;
+  }
+
+  .disclaimer {
+    background: #fff8e6; border: 1px solid #e8dbb0; padding: 20px 24px;
+    font-size: 14px; color: #6b5a1f; margin: 40px 0;
+    font-family: -apple-system, sans-serif;
+  }
+  .disclaimer strong { color: #4a3d0f; }
+
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 34px; }
+    .hero { padding: 50px 20px 40px; }
+    section { padding: 44px 20px; }
+    h2 { font-size: 26px; }
+    .about-grid { grid-template-columns: 1fr; gap: 20px; }
+    .pillars { grid-template-columns: 1fr; }
+    .footer-wrap { grid-template-columns: 1fr; gap: 28px; }
+    .nav-links { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">Rest<span>wise</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#pillars">Our Approach</a>
+      <a href="#articles">Articles</a>
+      <a href="#habits">Daily Habits</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="kicker">Independent Educational Resource</div>
+  <h1>Understanding sleep, energy, and the rhythms your body already knows.</h1>
+  <p class="lead">Restwise is a small editorial project dedicated to helping readers build a calmer, more consistent relationship with rest — grounded in the science of circadian biology and everyday, sustainable habits.</p>
+</section>
+
+<section id="about" class="alt-bg">
+  <div class="wrap">
+    <h2>About Restwise</h2>
+    <p>Restwise began as a personal notebook. After years of trading sleep for productivity and paying for it in fatigue, mood, and blurred concentration, our editor started collecting what actually worked — the small, unglamorous adjustments that made mornings feel like mornings again.</p>
+    <p>What started as private notes became a public resource. Today, Restwise publishes carefully researched articles about sleep hygiene, the circadian rhythm, and the daily habits that help people feel steadier throughout the day. We do not sell supplements, courses, or devices. Our editorial independence is the whole point.</p>
+
+    <div class="about-grid" style="margin-top: 40px;">
+      <div class="card">
+        <h3>What we cover</h3>
+        <p>Sleep science translated for a non-technical reader. Morning and evening routines. Light, temperature, and movement as levers for energy. The relationship between eating patterns and afternoon slumps. Practical adjustments over dramatic overhauls.</p>
+      </div>
+      <div class="card">
+        <h3>What we don't do</h3>
+        <p>We do not diagnose, prescribe, or replace a conversation with a qualified clinician. We do not promote quick fixes, extreme protocols, or products that promise to solve sleep in a bottle. When the evidence is mixed, we say so.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="wrap">
+    <h2>Our approach in three pillars</h2>
+    <p>Every article on Restwise is filtered through three commitments. They keep our writing useful and honest.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">01</span>
+        <h4>Evidence, not folklore</h4>
+        <p>We draw on peer-reviewed sleep research and cite our sources. When popular advice contradicts the literature, we explain the tension rather than pick a side that reads better.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">02</span>
+        <h4>Small, repeatable changes</h4>
+        <p>The habits that hold up over years are usually modest. We favor a fifteen-minute walk after breakfast over a six-hour overhaul that nobody sustains past the second week.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">03</span>
+        <h4>Respect for individual variation</h4>
+        <p>Chronotypes differ. Work schedules differ. Life stages differ. We write for readers who need to fit sleep around real constraints, not the other way around.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="articles" class="alt-bg">
+  <div class="wrap">
+    <h2>Recent articles</h2>
+    <p>A selection of long-form pieces from our editorial archive.</p>
+
+    <ul class="article-list" style="margin-top: 24px;">
+      <li>
+        <div class="meta">Circadian Biology · 9 min read</div>
+        <h4><a href="#">Why morning light matters more than you think</a></h4>
+        <p>The first twenty minutes after you wake up are quietly setting the tone for the entire day. Here is what the research says about outdoor light, cortisol timing, and the small ritual that most sleep specialists agree on.</p>
+      </li>
+      <li>
+        <div class="meta">Habits · 7 min read</div>
+        <h4><a href="#">The case for a consistent wake-up time (even on weekends)</a></h4>
+        <p>Social jet lag is one of the least discussed and most common disruptors of daytime energy. We look at what happens when your Monday self and your Saturday self operate on different clocks.</p>
+      </li>
+      <li>
+        <div class="meta">Nutrition · 11 min read</div>
+        <h4><a href="#">Caffeine, timing, and the afternoon crash</a></h4>
+        <p>Caffeine has a half-life that most people underestimate. Understanding how it interacts with adenosine helps explain why the 3 p.m. slump often begins with a decision made at 8 a.m.</p>
+      </li>
+      <li>
+        <div class="meta">Environment · 6 min read</div>
+        <h4><a href="#">The bedroom as a tool: temperature, darkness, and quiet</a></h4>
+        <p>Three environmental variables account for a surprising amount of the variance in sleep quality. None of them require an expensive purchase, and all of them are worth taking seriously.</p>
+      </li>
+      <li>
+        <div class="meta">Mind &amp; Body · 8 min read</div>
+        <h4><a href="#">Wind-down routines that actually help you fall asleep</a></h4>
+        <p>The hour before bed is more influential than the hour spent in bed trying to sleep. We look at what neuroscientists mean by "sleep pressure" and how to work with it rather than against it.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="habits">
+  <div class="wrap-narrow">
+    <h2>A simple daily framework</h2>
+    <p>If you are just getting started, most of what we recommend comes down to a short list. None of these are original, and that is the point — durable habits tend to be widely agreed upon.</p>
+
+    <h3>Morning</h3>
+    <ul class="checklist">
+      <li>Get outside within an hour of waking, even briefly, and even on cloudy days.</li>
+      <li>Wake at roughly the same time each day, weekends included.</li>
+      <li>Delay caffeine for ninety minutes if you can. If you cannot, be gentle with yourself.</li>
+      <li>Move your body in some small way — a walk, a stretch, five minutes on the stairs.</li>
+    </ul>
+
+    <h3>Afternoon</h3>
+    <ul class="checklist">
+      <li>Take a short walk after lunch. Ten minutes is enough to matter.</li>
+      <li>Notice what you ate before an energy crash and consider whether the two are connected.</li>
+      <li>Cut off caffeine roughly eight to ten hours before you intend to sleep.</li>
+      <li>Give your eyes a break from screens once or twice — even a minute at a window counts.</li>
+    </ul>
+
+    <h3>Evening</h3>
+    <ul class="checklist">
+      <li>Dim the lights in your home an hour or two before bed.</li>
+      <li>Keep the bedroom cool, dark, and as quiet as your space allows.</li>
+      <li>Choose a wind-down ritual you enjoy enough to actually do — reading, a warm shower, a short walk.</li>
+      <li>If sleep does not come within twenty minutes, get up, do something calm, and try again when you feel drowsy.</li>
+    </ul>
+
+    <div class="callout">
+      <h3>A note on consistency</h3>
+      <p>Progress in sleep is measured over weeks, not nights. A single restless night after weeks of steady habits is not a failure; it is data. Most people who improve their sleep do so gradually, by returning to the same small routines even when the results feel invisible.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt-bg">
+  <div class="wrap-narrow">
+    <h2>Frequently asked questions</h2>
+
+    <details>
+      <summary>Is Restwise affiliated with any brand or supplement company?</summary>
+      <p>No. Restwise is an independent editorial project. We do not accept sponsorships, sell products, or run affiliate links in our articles. Our operating costs are modest and covered by the editor.</p>
+    </details>
+    <details>
+      <summary>Are your articles written by medical professionals?</summary>
+      <p>Our writers are experienced health journalists, not clinicians. Where a topic warrants expert input, we consult with sleep specialists and cite the peer-reviewed literature we rely on. Nothing on Restwise is a substitute for individualized medical advice.</p>
+    </details>
+    <details>
+      <summary>How often do you publish?</summary>
+      <p>We aim for two long-form articles per month. We would rather publish less frequently and get it right than move faster and dilute the standard we set for ourselves.</p>
+    </details>
+    <details>
+      <summary>I have a specific sleep problem. Can you help?</summary>
+      <p>We cannot offer individualized guidance, and we would be doing you a disservice to try. Persistent insomnia, loud snoring, excessive daytime sleepiness, or any suspicion of a sleep disorder deserves a conversation with a physician or a certified sleep specialist. Our articles can be a helpful complement to that care, not a replacement for it.</p>
+    </details>
+    <details>
+      <summary>Can I republish your articles?</summary>
+      <p>Please write to us. We are generally happy to allow republication with attribution for non-commercial and educational purposes.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap-narrow">
+    <h2>Get in touch</h2>
+    <p>We read every message. If you have a question about an article, a suggestion for a future piece, or a correction to send our way, we would be glad to hear from you through the form below.</p>
+
+    <div style="background: var(--paper-alt); padding: 28px; margin: 24px 0; border: 1px solid var(--line);">
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-family: -apple-system, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); margin-bottom: 6px;">Your name</label>
+        <input type="text" style="width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper); font-family: Georgia, serif; font-size: 16px;">
+      </div>
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-family: -apple-system, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); margin-bottom: 6px;">Subject</label>
+        <input type="text" style="width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper); font-family: Georgia, serif; font-size: 16px;">
+      </div>
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; font-family: -apple-system, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); margin-bottom: 6px;">Message</label>
+        <textarea rows="5" style="width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper); font-family: Georgia, serif; font-size: 16px; resize: vertical;"></textarea>
+      </div>
+      <button type="button" style="background: var(--accent); color: #fff; border: none; padding: 12px 28px; font-family: -apple-system, sans-serif; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;">Send message</button>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Educational content only.</strong> The information on Restwise is provided for general informational and educational purposes. It is not intended as, and should not be relied upon as, medical advice, diagnosis, or treatment. Always seek the guidance of a qualified health professional with any questions you may have about a medical condition or your health.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-wrap">
+    <div>
+      <h5>Restwise</h5>
+      <p>An independent editorial project about sleep, energy, and the daily habits that support them. Grounded in evidence. Free of commercial affiliations.</p>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#pillars">Our approach</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#habits">Daily habits</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">Terms of use</a></li>
+        <li><a href="#">Editorial standards</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© Restwise Editorial. All rights reserved.</div>
+    <div>Content for educational purposes only. Not medical advice.</div>
+  </div>
+</footer>
+
+
+
+</body></html>
