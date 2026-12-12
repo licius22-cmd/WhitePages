@@ -155,6 +155,13 @@ h3{font-family:var(--serif);color:var(--ink);line-height:1.3}
 .faq details[open] summary::after{content:"\2212"}
 .faq details p{padding-bottom:18px;color:var(--muted);font-size:.96rem}
 
+/* Legal documents (collapsible, same look as the FAQ) */
+.legal-docs{padding-bottom:0}
+.legal-docs .doc{padding-bottom:20px;font-size:.94rem;color:var(--muted)}
+.legal-docs .doc p{padding-bottom:0;margin-bottom:12px}
+.legal-docs .doc h3{font-family:var(--sans);font-size:.98rem;color:var(--ink);margin:18px 0 6px}
+.legal-docs .doc p[id]{scroll-margin-top:90px}
+
 /* References */
 .refs ol{padding-left:22px;font-size:.88rem;color:var(--muted);line-height:1.6}
 .refs li{margin-bottom:12px}
