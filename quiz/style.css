@@ -6,7 +6,6 @@ header{padding:26px 0;color:#466260;font-size:14px}
 .brand{font:bold 22px Georgia;letter-spacing:-.7px;text-decoration:none;color:var(--ink)}
 .brand b{background:var(--ink);color:var(--gold);font:italic bold 31px/42px Georgia;width:42px;border-radius:50%;text-align:center}
 main{background:white;display:grid;grid-template-columns:39% 1fr;border-radius:26px;overflow:hidden;box-shadow:0 14px 44px #1636330d}
-aside{background:linear-gradient(transparent 38%,#062e2dee 94%),url(walk.webp) center top/cover;display:flex;flex-direction:column;justify-content:end;padding:36px;color:white}
 aside small{color:var(--gold)}
 small{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:1.6px}
 h1,h2{font:normal clamp(30px,3vw,39px)/1.13 Georgia;letter-spacing:-.9px;margin:30px 0 24px;outline:none}
@@ -45,9 +44,7 @@ a{color:inherit;text-underline-offset:3px}
 .offer{display:grid;gap:12px;margin:16px 0}
 @media(max-width:760px){
 body{padding:0 14px}header{padding:16px 2px;font-size:12px}.brand{font-size:18px;gap:8px}.brand b{width:34px;font-size:25px;line-height:34px}
-main{display:block;border-radius:18px}aside{padding:20px;background:linear-gradient(90deg,#092e2e 26%,#092e2eaa 60%,transparent),url(walk.webp) right 12%/54% auto no-repeat,#092e2e}
 h2{font-size:26px;margin-top:6px}aside p{font-size:12px;margin-top:8px}small{font-size:10px}
 section{padding:24px 18px}h1{font-size:27px;margin:22px 0 18px}.options button{font-size:15px;padding:12px;gap:10px;min-height:58px}.actions{margin:18px 0 14px}.privacy{font-size:12px}
 .product aside{min-height:0;padding:12px}.product svg{width:150px}.product h1{font-size:42px}
 }
-#stage details[open]{max-height:50vh;overflow:auto} @media(max-width:760px){main:not(.product) aside{background-image:linear-gradient(90deg,#092e2e 46%,transparent 90%),url(walk.webp)}}

@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f3;color:#163b36;font:16px/1.55 system-ui,sans-serif}
+main{width:min(100% - 36px,500px);margin:clamp(32px,12vh,128px) auto 40px}
+.top{display:flex;align-items:center;height:40px;font-weight:600;font-size:14px;color:#45625a}
+.top span{margin-left:auto;font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:6px;border:0;appearance:none;background:#dce5df;border-radius:12px;overflow:hidden}
+progress::-webkit-progress-bar{background:#dce5df}
+progress::-webkit-progress-value{background:#197062;border-radius:12px}
+progress::-moz-progress-bar{background:#197062}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.2;letter-spacing:-.035em;margin:32px 0 26px;outline:0;text-wrap:balance}
+button,a{color:inherit;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:8px 0}
+.options{display:grid;gap:12px}
+.options button,.offer{background:#fff;border:1px solid #d3dfd9;border-radius:16px;padding:18px 22px;box-shadow:0 3px 6px #163b3605}
+.options button{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:74px;font-size:17px;text-align:left}
+.options span+span{font:26px/1 system-ui;color:#327265}
+.options button[aria-pressed=true],.options button:active{background:#e1f2e9;border-color:#197062}
+@media(hover:hover){.options button:hover{border-color:#197062;background:#f2fcf7}}
+:focus-visible:not(h1){outline:3px solid #197062;outline-offset:3px}
+.offer{margin-top:24px;font-size:14px}
+.offer p{margin:5px 0 12px}
+.offer a{font-size:16px;text-underline-offset:4px}
+@media(max-width:540px){main{margin-top:6vh}.options button{padding:16px;min-height:68px}}
