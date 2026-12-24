@@ -1,23 +1,33 @@
 *{box-sizing:border-box}
-body{margin:0;background:#f6f7f3;color:#163b36;font:16px/1.55 system-ui,sans-serif}
-main{width:min(100% - 36px,500px);margin:clamp(32px,12vh,128px) auto 40px}
-.top{display:flex;align-items:center;height:40px;font-weight:600;font-size:14px;color:#45625a}
-.top span{margin-left:auto;font-variant-numeric:tabular-nums}
-progress{display:block;width:100%;height:6px;border:0;appearance:none;background:#dce5df;border-radius:12px;overflow:hidden}
-progress::-webkit-progress-bar{background:#dce5df}
-progress::-webkit-progress-value{background:#197062;border-radius:12px}
-progress::-moz-progress-bar{background:#197062}
-h1{font-size:clamp(26px,5vw,34px);line-height:1.2;letter-spacing:-.035em;margin:32px 0 26px;outline:0;text-wrap:balance}
-button,a{color:inherit;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
-button{border:0;background:none;padding:8px 0}
-.options{display:grid;gap:12px}
-.options button,.offer{background:#fff;border:1px solid #d3dfd9;border-radius:16px;padding:18px 22px;box-shadow:0 3px 6px #163b3605}
-.options button{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:74px;font-size:17px;text-align:left}
-.options span+span{font:26px/1 system-ui;color:#327265}
-.options button[aria-pressed=true],.options button:active{background:#e1f2e9;border-color:#197062}
-@media(hover:hover){.options button:hover{border-color:#197062;background:#f2fcf7}}
-:focus-visible:not(h1){outline:3px solid #197062;outline-offset:3px}
-.offer{margin-top:24px;font-size:14px}
-.offer p{margin:5px 0 12px}
-.offer a{font-size:16px;text-underline-offset:4px}
-@media(max-width:540px){main{margin-top:6vh}.options button{padding:16px;min-height:68px}}
+body{margin:0;background:#f3e7d9;color:#17140f;font:16px/1.45 "Avenir Next",Arial,sans-serif}
+header{display:flex;justify-content:center;align-items:center;gap:5px;margin:21px auto 15px;font:bold 23px Georgia;letter-spacing:-.6px}
+main{width:min(100% - 32px,540px);margin:0 auto 40px;position:relative}
+progress{display:block;appearance:none;width:100%;height:6px;border:0;background:#ddd;border-radius:8px;overflow:hidden}
+progress::-webkit-progress-bar{background:#ddd}
+progress::-webkit-progress-value{background:#d39241;border-radius:8px;transition:width .2s}
+progress::-moz-progress-bar{background:#d39241}
+button,a{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button{border:0;background:transparent;padding:0}
+#back{position:absolute;top:-47px;width:44px;height:44px;left:-6px;font-size:26px}
+h1{font-size:clamp(21px,5vw,27px);line-height:1.22;text-align:center;margin:30px 0 20px;letter-spacing:-.55px;outline:none;text-wrap:balance}
+.options{display:grid;gap:10px;margin:0 4px}
+.options button,.panel{background:#fff;border:2px solid #dedfe1;border-radius:12px}
+.options button{display:flex;align-items:center;gap:14px;padding:16px;text-align:left;font-size:17px;font-weight:600;min-height:68px}
+.options button:before{content:"";width:19px;height:19px;border:2px solid #d9d7d3;border-radius:50%;flex:none;box-sizing:border-box}
+.multi button:before{border-radius:5px}
+.age{grid-template-columns:repeat(3,1fr);gap:7px}
+.age button{display:grid;align-content:center;justify-items:center;gap:3px;padding:12px 0;font-size:clamp(19px,5vw,26px);min-height:clamp(92px,24vw,128px)}
+.age button:before{display:none}
+.age span{font-size:12px;font-weight:500;color:#665747}
+.options button[aria-pressed=true],.options button:active{border-color:#c6812d;background:#fff8e9}
+.options button[aria-pressed=true]:before{background:#bc771f;border-color:#bc771f;box-shadow:inset 0 0 0 3px white}
+@media(hover:hover){.options button:hover{border-color:#cf9349}}
+:focus-visible:not(h1){outline:3px solid #8b551b;outline-offset:2px}
+.hint{text-align:center;margin:-8px 0 18px;color:#655848;font-size:14px}
+.next{display:block;width:100%;margin:18px 0 0;padding:15px;background:#edaa43;border-radius:12px;text-align:center;text-decoration:none;font-weight:bold}
+.next:disabled{opacity:.5;cursor:default}
+.panel{padding:20px;margin:14px 0}
+.panel p{margin:0 0 12px}
+.panel p:last-child{margin:0}
+.offer{font-size:14px}
+#reset{display:block;text-decoration:underline;margin:20px auto}

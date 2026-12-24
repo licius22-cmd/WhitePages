@@ -1,54 +1,61 @@
 const questions = [
-  ['What would you like to make more time for?', 'A quiet moment', 'A little movement', 'Planning my day'],
-  ['When do you usually have a few minutes to yourself?', 'In the morning', 'Around midday', 'In the evening'],
-  ['How much time could you set aside?', '2 minutes', '5 minutes', '10 minutes'],
-  ['Where would you prefer to start?', 'At home', 'Outdoors', 'At my desk'],
-  ['How much structure works for you?', 'A fixed time each day', 'A flexible time window', 'Whenever a chance comes up'],
-  ['What would help you remember?', 'A phone reminder', 'A handwritten note', 'A cue from an existing habit'],
-  ['Which everyday moment would make a good cue?', 'After brushing my teeth', 'After a meal', 'After putting down my phone'],
-  ['What usually gets in the way?', 'A busy schedule', 'Distractions', 'Trying to do too much'],
-  ['Who would you like to involve?', 'Just me', 'A friend', 'Someone in my household'],
-  ['How would you like to track it?', 'Mark a calendar', 'Write a short note', 'Skip tracking'],
-  ['What feels like a realistic first week?', 'One day', 'Three days', 'Every day'],
-  ['When would you like to begin?', 'Today', 'Tomorrow', 'Next week']
+  ['Which age group are you in?', '20–29','30–39','40–49','50–59','60–69','70+'],
+  ['What would you most like to focus on?', 'Feeling more confident','Making time for connection','Unwinding after a busy day','Building a consistent routine'],
+  ['What tends to get in the way?', 'A packed schedule','Overthinking','Too many distractions','Not knowing where to start'],
+  ['How often do you find it hard to switch off?', 'Most days','A few days a week','Occasionally','Rarely'],
+  ['When did you last set time aside for yourself?', 'Today','Earlier this week','More than a week ago','I’m not sure'],
+  ['What would you like to make time for?', 'A quiet walk','A conversation without phones','A few minutes of stretching','Writing down my thoughts','Listening to music'],
+  ['Who would you like to spend that time with?', 'Just myself','My partner','A friend or family member','It depends on the day'],
+  ['How much room is there for connection in your week?', 'Less than I’d like','Some, but it varies','I’m happy with the balance'],
+  ['What have you tried before?', 'Setting reminders','Changing my evening routine','Planning time with someone','Nothing yet'],
+  ['Which part of the day works best for you?', 'Morning','Midday','Evening'],
+  ['How much time can you comfortably set aside?', '5 minutes','10 minutes','15 minutes','30 minutes'],
+  ['How often would you like to start?', 'Once this week','Three times this week','Every day this week']
 ];
-const answers = [];
-const stage = document.querySelector('#stage');
-let step = 0;
+let step=0;
+const answers=[];
+const stage=document.querySelector('#stage');
+const multi=5;
 function plan(){
-  const pick = (...values) => values[answers[pick.index++]];
-  pick.index = 0;
-  const activity = pick('take a quiet break','move at a comfortable pace','write down your priorities');
-  const time = pick('in the morning','around midday','in the evening');
-  const duration = pick('two','five','ten');
-  const place = pick('at home','outdoors','at your desk');
-  const timing = pick('Choose a regular time.', 'Leave room to shift the time.', 'Use the first opening you get.');
-  const reminder = pick('Set a phone reminder','Leave a note where you’ll see it','Start right');
-  const cue = pick('after brushing your teeth','after a meal','after putting down your phone');
-  const tip = pick('On busy days, try one minute.', 'Mute notifications while you do it.', 'Stick to this one activity for now.');
-  const company = pick('Keep this time for yourself.', 'Invite a friend to join you.', 'Invite someone at home to join you.');
-  const track = pick('Mark each day on a calendar.', 'Jot down how it went.', 'No need to keep a log.');
-  const frequency = pick('once','on three days','every day');
-  const start = pick('today','tomorrow','next week');
-  return `<h1 tabindex="-1">Your first week</h1>
-    <p>Starting ${start}, ${activity} ${place} for ${duration} minutes ${time}. Try it ${frequency} in your first week.</p>
-    <p>${timing} ${reminder} ${cue}. ${tip}</p>
-    <p>${company} ${track}</p>
-    <button id="reset">Start over</button>
-    <div class="offer"><strong>Optional affiliate offer</strong><p>We may earn a commission on purchases. This offer is the same for everyone.</p>
-    <a href="honey-boost/index.html">View HoneyBoost gummies →</a></div>`;
+  const value=i=>questions[i][answers[i]+1];
+  const ideas=answers[multi].map(i=>questions[multi][i+1]);
+  const tip=['Put a short break on your calendar before the week fills up.', 'Pick one activity in advance so you can start without deciding in the moment.', 'Silence notifications for the time you set aside.', 'Begin with the first item on your list.'][answers[2]];
+  const company=['Choose a place where you can have some time to yourself.', 'Ask your partner which activity sounds good to share.', 'Invite someone close to you to join you.', 'Keep it flexible and decide on the day.'][answers[6]];
+  return `<h1 tabindex="-1">Your weekly plan</h1>
+    <div class="panel"><p><strong>${value(1)}</strong></p>
+    <p>${value(9)} · ${value(10)} · ${value(11)}</p>
+    <ul>${ideas.map(item=>'<li>'+item+'</li>').join('')}</ul>
+    <p>${tip} ${company}</p></div>
+    <div class="panel offer"><p><strong>HoneyBoost gummies</strong></p>
+    <p>Optional affiliate offer. We may earn a commission on purchases. Everyone sees the same offer.</p>
+    <a class="next" href="honey-boost/index.html">View HoneyBoost packages →</a></div>
+    <button id="reset">Start over</button>`;
 }
 function render(){
-  const done = step === questions.length;
-  const [question,...choices] = questions[step] || [];
-  const number = Math.min(step+1,questions.length);
-  stage.innerHTML = `<div class="top"><button id="back" ${step?'':'hidden'}>← Back</button><span>${number} / ${questions.length}</span></div>
-    <progress value="${number}" max="${questions.length}" aria-label="Quiz progress"></progress>` +
-    (done ? plan() : `<h1 tabindex="-1">${question}</h1><div class="options">${choices.map((choice,i)=>`<button aria-pressed="${answers[step]===i}"><span>${choice}</span><span aria-hidden="true">›</span></button>`).join('')}</div>`);
+  const done=step===questions.length;
+  const [title,...choices]=questions[step]||[];
+  const multiple=step===multi;
+  const selected=multiple?(answers[step]??=[]):[];
+  stage.innerHTML=`<progress value="${Math.min(step+1,questions.length)}" max="${questions.length}" aria-label="Quiz progress"></progress>
+    <button id="back" aria-label="Go back" ${step?'':'hidden'}>←</button>`+
+    (done?plan():`<h1 tabindex="-1">${title}</h1>
+      ${multiple?'<p class="hint">Select one or more.</p>':''}
+      <div class="options ${step===0?'age':multiple?'multi':''}">
+      ${choices.map((choice,i)=>`<button aria-pressed="${multiple?selected.includes(i):answers[step]===i}">${choice}${step===0?'<span>years old</span>':''}</button>`).join('')}</div>
+      ${multiple?'<button class="next" id="next" '+(selected.length?'':'disabled')+'>Continue →</button>':''}`);
   stage.querySelector('#back').onclick=()=>{if(step){step--;render()}};
-  if(done) stage.querySelector('#reset').onclick=()=>{answers.length=0;step=0;render()};
+  if(done)stage.querySelector('#reset').onclick=()=>{answers.length=0;step=0;render()};
+  const next=stage.querySelector('#next');
+  if(next)next.onclick=()=>{step++;render()};
   stage.querySelectorAll('.options button').forEach((button,i)=>{
-    button.onclick=()=>{answers[step++]=i;render()};
+    button.onclick=()=>{
+      if(multiple){
+        if(selected.includes(i))selected.splice(selected.indexOf(i),1);
+        else selected.push(i);
+        button.setAttribute('aria-pressed',selected.includes(i));
+        next.disabled=!selected.length;
+      }else{answers[step++]=i;render()}
+    };
   });
   stage.querySelector('h1').focus({preventScroll:true});
   window.scrollTo(0,0);
