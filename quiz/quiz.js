@@ -50,8 +50,8 @@ function render() {
     (done ? `<h1 tabindex="-1">${score} of ${total} correct</h1>
     <p>This score reflects your knowledge of ED. It says nothing about your health or need for treatment.</p>
     <details><summary>Review your answers</summary>${questions.map(([t,q,o,k,e],i)=>`<p><strong>${i+1}. ${q}</strong><br>Your answer — ${o[answers[i]]}<br>${answers[i]===k?'Correct.':'Correct answer — '+o[k]+'.'} ${e}</p>`).join('')}</details>
-    <div class="note"><small>Product information</small><p>Honey Boost is featured in this guide. Your score does not indicate that you should use it.</p>
-    <a class="primary" href="honey-boost/index.html">Explore Honey Boost →</a></div><button id="restart">Retake quiz</button>` :
+    <div class="note"><small>Product information</small><p>HoneyBoost is featured in this guide. Your score does not indicate that you should use it.</p>
+    <a class="primary" href="honey-boost/index.html">Explore HoneyBoost →</a></div><button id="restart">Retake quiz</button>` :
     `<h1 tabindex="-1">${title}</h1>
     <div class="options">${options.map((o,i)=>`<button data-index="${i}" aria-pressed="${choice===i}" ${choice===undefined?'':'aria-disabled="true"'} class="${choice===undefined?'':i===key?'right':choice===i?'miss':''}"><b>${'ABC'[i]}</b>${o}</button>`).join('')}</div>
     <div role="status" id="feedback"></div>
